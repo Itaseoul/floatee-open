@@ -1,5 +1,9 @@
 # Firmware
 
+> **Do not put firmware v1.4.2 (the current source) on a drifter you will release.** When waking from sleep, the board can restart over and over until the signal stops and the battery runs out. It happens mostly on boards without the flash-voltage eFuse set, which is usually how new boards ship. Do not burn the eFuse to work around it: that cannot be undone, and a mistake can make the board unusable. Do not go back to an older version either, because older versions have this or other problems. On unit 1, set to behave like such a board and running on battery only, the signal stopped after 11 days (2026-11-04 to 11-16). A fixed version has not been tested yet. Details: [CHANGELOG](drifter_a7670_cat1/CHANGELOG).
+
+> **펌웨어 v1.4.2(지금 이 저장소의 소스)를 물에 띄울 기기에 넣지 마세요.** 잠에서 깰 때 재시작을 되풀이하다 신호가 끊기고 전지를 다 쓸 수 있습니다. 주로 플래시 전압 eFuse를 설정하지 않은 보드에서 생기며, 새로 산 보드는 대개 설정되어 있지 않습니다. 이 문제를 피하려고 eFuse를 직접 굽지 마세요. 되돌릴 수 없고, 잘못 구우면 보드를 쓰지 못할 수 있습니다. 옛 버전에도 이 문제나 다른 문제가 있으니 대신 쓰지 마세요. 1호기를 그런 보드와 같은 조건으로 전지만 써서 시험했더니 11일 뒤 신호가 끊겼습니다(2026-11-04~11-16). 수정한 버전은 아직 시험 전입니다. 자세한 내용은 [CHANGELOG](drifter_a7670_cat1/CHANGELOG)에 있습니다.
+
 ESP32 + A7670 (LTE Cat.1 bis) + L76K GNSS. **FF-ID schema v1.1** ([data/schema.md](../data/schema.md)).
 
 Wake on a timer → **GPS fix first** (so an observation is kept even with no coverage) → append to an RTC store-and-forward buffer with a monotonic `seq` → modem on → network → POST buffered records oldest-first → deep sleep. The device sends points; the server assembles the track and never trusts arrival order (it orders by `ts_fix`/`seq`).

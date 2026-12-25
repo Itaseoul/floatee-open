@@ -1,4 +1,8 @@
 /*
+ * ⚠ v1.4.2 를 물에 띄울 기기에 넣지 마세요(2026-12-18). 잠에서 깰 때 재시작을 되풀이하다 신호가 끊기고
+ *   전지를 다 쓸 수 있습니다. 같은 폴더 CHANGELOG 의 「알려진 문제」를 보세요.
+ *   Do not put v1.4.2 on a drifter you will release. See the known problem in CHANGELOG.
+ *
  * Friendly Floaty (SEA:CUT) 드리프터 펌웨어 — LTE Cat.1 bis (A7670) + L76K GPS
  * 대상 보드: LILYGO T-A7670G R2 (With GPS L76K), ESP32-WROVER-E
  * FF-ID 스키마 v1.1 (data/schema.md) 준수. 펌웨어 v1.3 (변경 내역은 같은 폴더 CHANGELOG).
